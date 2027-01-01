@@ -49,22 +49,24 @@ def health():
 
 @app.post("/api/upload")
 async def upload(file: UploadFile = File(...)):
-    ext = os.path.splitext(file.filename)[1].lower()
+    # Keep only the file name, so "../x.txt" can't be written outside UPLOAD_DIR.
+    filename = os.path.basename((file.filename or "").replace("\\", "/"))
+    ext = os.path.splitext(filename)[1].lower()
     if ext not in ALLOWED:
         raise HTTPException(400, f"Unsupported type '{ext}'. Allowed: pdf, docx, txt, md.")
 
-    dest = os.path.join(config.UPLOAD_DIR, file.filename)
+    dest = os.path.join(config.UPLOAD_DIR, filename)
     with open(dest, "wb") as f:
         f.write(await file.read())
 
     try:
-        n = store.add_document(dest, file.filename)
+        n = store.add_document(dest, filename)
     except Exception as e:
         raise HTTPException(500, f"Failed to index document: {e}")
 
     if n == 0:
         raise HTTPException(400, "No readable text found in that file.")
-    return {"filename": file.filename, "chunks_added": n, **store.stats()}
+    return {"filename": filename, "chunks_added": n, **store.stats()}
 
 
 @app.post("/api/chat")

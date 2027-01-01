@@ -112,13 +112,25 @@ LLM_MODEL=llama3.1
 
 ---
 
+## Accuracy
+
+Tested on 30 fixed questions over 15 public documents (about 57,000 words):
+
+- Right passage retrieved: **23 / 24**
+- Declined when the documents had no answer: **6 / 6**
+- Fully correct answers with a small local model (Llama 3.2 3B): **19 / 24**
+
+Method, failures and limits are in the [accuracy report](eval/REPORT.md).
+
+---
+
 ## Roadmap
 
 - [ ] Page-level source attribution (document name and page number)
 - [ ] Streaming responses
 - [ ] Conversation memory for follow-up questions
 - [ ] Hybrid search (BM25 + dense) with a reranker
-- [ ] Retrieval evaluation (recall@k, answer faithfulness) on a labelled question set
+- [x] Retrieval and answer evaluation on a labelled question set
 - [ ] Hosted vector DB option (Qdrant / Pinecone) and per-user collections
 
 ---

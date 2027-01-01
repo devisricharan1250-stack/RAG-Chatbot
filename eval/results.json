@@ -1,0 +1,563 @@
+{
+ "summary": {
+  "settings": {
+   "chunk": 800,
+   "overlap": 150,
+   "k": 4,
+   "embedding": "all-MiniLM-L6-v2",
+   "chunks": 637
+  },
+  "recall@4": "23/24",
+  "recall@1": "15/24",
+  "recall@10": "23/24",
+  "model": "ollama/llama3.2:3b",
+  "auto_answerable": "21/24",
+  "auto_not_in_documents": "6/6",
+  "manual_answerable": "19/24",
+  "manual_not_in_documents": "6/6"
+ },
+ "rows": [
+  {
+   "id": 1,
+   "type": "answerable",
+   "question": "How many hours of annual leave can I carry over into the next leave year?",
+   "key": "240 hours",
+   "top_score": 0.71,
+   "retrieved": [
+    "leave.md",
+    "leave.md",
+    "leave.md",
+    "leave.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to [1] and [2], the maximum number of hours of annual leave that can be carried over from one leave year to the next is 240 hours. This is stated in the section \"Annual Leave\" and also illustrated with an example calculation in [2].",
+   "seconds": 28.3,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 2,
+   "type": "answerable",
+   "question": "I've worked for the federal government for 7 years. How much annual leave do I earn each pay period?",
+   "key": "6 hours",
+   "top_score": 0.697,
+   "retrieved": [
+    "leave.md",
+    "leave.md",
+    "leave.md",
+    "benefits.md"
+   ],
+   "evidence_rank": 2,
+   "answer": "According to the context, you earn 6 hours of annual leave per pay period if you've worked for the federal government for 3-15 years. Since you've worked for 7 years, which is more than 15 years, you would earn 8 hours of annual leave per pay period, as stated in [2] [1].",
+   "seconds": 28.0,
+   "auto_correct": true,
+   "manual_correct": false,
+   "note": "Quotes the right rule (6 hours), then concludes 8 hours."
+  },
+  {
+   "id": 3,
+   "type": "answerable",
+   "question": "When does award leave expire?",
+   "key": "One year after it is issued",
+   "top_score": 0.719,
+   "retrieved": [
+    "leave.md",
+    "leave.md",
+    "leaving-tts.md",
+    "leave.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, Award Leave expires one year after it is issued. You must use it by the end of the pay period in which the expiration date falls. (Source: [1] and [2])",
+   "seconds": 23.3,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 4,
+   "type": "answerable",
+   "question": "How much advanced sick leave can a permanent employee ask for?",
+   "key": "Up to 240 hours",
+   "top_score": 0.579,
+   "retrieved": [
+    "leave.md",
+    "leaving-tts.md",
+    "leaving-tts.md",
+    "leave.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, a term employee can request up to the total amount that they'll earn during the rest of their term for advanced sick leave. [1] \n\nThere is no specific information provided for a permanent employee, but it can be inferred that the same limit applies to them as well, since there is no distinction mentioned between term and permanent employees regarding the amount of advanced sick leave they can request.",
+   "seconds": 28.2,
+   "auto_correct": false,
+   "manual_correct": false,
+   "note": "Passage found, but says no limit is given for permanent staff."
+  },
+  {
+   "id": 5,
+   "type": "answerable",
+   "question": "My spouse is in the military and we have to move. How much administrative leave do I get?",
+   "key": "5 days",
+   "top_score": 0.651,
+   "retrieved": [
+    "leave.md",
+    "leave.md",
+    "leave.md",
+    "leave.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, as a civilian employee accompanying the relocation of your military spouse, you are entitled to 5 days of administrative leave to help make that moving process easier. \n\nSource: [1] (from leave.md) and [2] (from leave.md).",
+   "seconds": 25.6,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 6,
+   "type": "answerable",
+   "question": "What disability rating does a veteran need to qualify for disabled veteran leave, and how many hours is it?",
+   "key": "30 percent or more; up to 104 hours",
+   "top_score": 0.673,
+   "retrieved": [
+    "leave.md",
+    "leave.md",
+    "leave.md",
+    "reasonable-accommodations.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "To qualify for Disabled Veteran Leave (DVL), a veteran needs a service-connected disability rating of 30 percent or more. DVL is a one-time benefit, and the veteran has a single, 12-month eligibility period to use the leave.",
+   "seconds": 26.6,
+   "auto_correct": false,
+   "manual_correct": false,
+   "note": "Gives 30 percent but leaves out the 104 hours."
+  },
+  {
+   "id": 7,
+   "type": "answerable",
+   "question": "On a variable day schedule, what is the longest I can work in one day?",
+   "key": "12 hours",
+   "top_score": 0.678,
+   "retrieved": [
+    "work-schedules.md",
+    "work-schedules.md",
+    "work-schedules.md",
+    "work-schedules.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, the maximum number of hours you can work in a single day is 12. For example:\n\n| **Day** | **Hours** | | --------- | --------- | | Monday | 10 | | Tuesday | 9 | | Wednesday| 6 | | Thursday | 9 | | Friday | 8 | | **Total** | **40** |\n\nHowever, as seen in [2], there are examples where the hours are less than 12:\n\n| **Day** | **Hours** | **Day** |**Hours** | | -------- | ---------| -------- | ---------| | Monday | 5 | Monday | 10 | | Tuesday | 9 | Tuesday | 10 | | Wednesday| 6 | Wednesday| 6 | | Thursday | 9 | Thursday | 9 | | Friday | 8 | Friday | 8 | | **Week 1 Total**|**37** | **Week 2 Total**| **43** |\n\nIn these examples, the longest day is Monday with 10 hours, and Tuesday with 10 hours. However, according to [1], the maximum number of hours you can work in a single day is 12.",
+   "seconds": 66.3,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 8,
+   "type": "answerable",
+   "question": "How long does my work phone passcode have to be?",
+   "key": "Longer than 14 characters, letters and numbers",
+   "top_score": 0.553,
+   "retrieved": [
+    "equipment.md",
+    "equipment.md",
+    "equipment.md",
+    "equipment.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the provided context, your work phone's passcode must be longer than 14 characters and contain both letters and numbers. This requirement is mentioned in sections [1] and [2] of the equipment documentation, specifically in the subsections titled \"Change the phone's passcode\" and \"ice]\" respectively.",
+   "seconds": 26.6,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 9,
+   "type": "answerable",
+   "question": "Does IT supply wireless keyboards and mice?",
+   "key": "No; the business unit can buy them with TTS leadership approval",
+   "top_score": 0.349,
+   "retrieved": [
+    "equipment.md",
+    "equipment.md",
+    "equipment.md",
+    "equipment.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, GSA IT does not provide wireless peripherals, including keyboards and mice. The relevant statement from [1] (equipment.md) is:\n\n\"Please note, GSA IT does not provide wireless peripherals. Wireless peripherals can be purchased by the business unit, but only upon TTS leadership approval.\"\n\nThis implies that IT does provide wired peripherals, but not wireless ones. There is no information in the context that indicates IT supplies wireless keyboards and mice, or that they can be purchased as part of a remote worker's home kit.",
+   "seconds": 31.9,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 10,
+   "type": "answerable",
+   "question": "How soon after starting do I have to enroll in benefits?",
+   "key": "Within the first 60 days",
+   "top_score": 0.6,
+   "retrieved": [
+    "benefits.md",
+    "benefits.md",
+    "benefits.md",
+    "benefits.md"
+   ],
+   "evidence_rank": 2,
+   "answer": "According to the context, you have to enroll in benefits within the first 60 days of work. This is a requirement by the GSA. ([2])\n\nIf you miss this initial enrollment window, you will have to wait for Open Season, which typically runs from the Monday of the second full work week in November through the Monday of the second full work week in December. ([2])\n\nSo, the earliest time you have to enroll in benefits is 60 days after starting work.",
+   "seconds": 30.6,
+   "auto_correct": true,
+   "manual_correct": false,
+   "note": "Gives 60 days, then contradicts itself in the last sentence."
+  },
+  {
+   "id": 11,
+   "type": "answerable",
+   "question": "What is the last date to submit claims for last year's flexible spending account?",
+   "key": "April 30",
+   "top_score": 0.533,
+   "retrieved": [
+    "benefits.md",
+    "benefits.md",
+    "benefits.md",
+    "benefits.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to [1] and [3], the last date to submit claims for last year's flexible spending account is April 30.",
+   "seconds": 19.4,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 12,
+   "type": "answerable",
+   "question": "How far ahead of my last day should I start the process of leaving?",
+   "key": "At least two weeks",
+   "top_score": 0.433,
+   "retrieved": [
+    "leaving-tts.md",
+    "leaving-tts.md",
+    "tock.md",
+    "leaving-tts.md"
+   ],
+   "evidence_rank": 2,
+   "answer": "According to the context, you should start the process of leaving at least two weeks before your last day of work. This is stated in [2] (from leaving-tts.md) as \"Begin this process at least two weeks before your last day of work.\"",
+   "seconds": 23.7,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 13,
+   "type": "answerable",
+   "question": "Will my unused award leave be paid out when I resign?",
+   "key": "No, it is forfeited",
+   "top_score": 0.614,
+   "retrieved": [
+    "leave.md",
+    "leaving-tts.md",
+    "leave.md",
+    "leaving-tts.md"
+   ],
+   "evidence_rank": 2,
+   "answer": "According to the context, unused Award Leave will not be paid out when you resign. \n\nThis is stated in [2] (from leaving-tts.md): \"If you received [Award Leave] from your end-of-year performance review or a Special Act Award, it **will not** be paid out.\" \n\nAdditionally, [3] (from leave.md) states that \"Expired award leave cannot be recovered\" and \"Award leave expires one year after it is issued. You must use it by the end of the pay period in which the expiration date falls.\"\n\nSo, to answer your question, your unused Award Leave will not be paid out when you resign.",
+   "seconds": 41.1,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 14,
+   "type": "answerable",
+   "question": "How long can I still log in to Employee Express after I leave?",
+   "key": "3 years",
+   "top_score": 0.559,
+   "retrieved": [
+    "leaving-tts.md",
+    "tock.md",
+    "leaving-tts.md",
+    "leave.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, separated employees retain access to Employee Express (EEX) for 3 years, so long as they retain their login ID and password. This means you can still log in to Employee Express for 3 years after you leave.",
+   "seconds": 28.4,
+   "auto_correct": true,
+   "manual_correct": true,
+   "note": "Correct, no [n] citation."
+  },
+  {
+   "id": 15,
+   "type": "answerable",
+   "question": "What monthly cost needs approval before I create something in a sandbox account?",
+   "key": "More than $500 per month",
+   "top_score": 0.602,
+   "retrieved": [
+    "infrastructure.md",
+    "infrastructure.md",
+    "infrastructure.md",
+    "travel-guide-faq.md"
+   ],
+   "evidence_rank": 3,
+   "answer": "According to the context, creating resources that will cost more than $500 per month requires prior agreement from the Tech Operations team. (Source: [3])",
+   "seconds": 19.1,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 16,
+   "type": "answerable",
+   "question": "How often do AWS passwords expire?",
+   "key": "After 90 days",
+   "top_score": 0.552,
+   "retrieved": [
+    "infrastructure.md",
+    "infrastructure.md",
+    "infrastructure.md",
+    "infrastructure.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, AWS passwords expire after 90 days. This is mentioned in [1] (from infrastructure.md): \"passwords expire after 90 days\".",
+   "seconds": 21.4,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 17,
+   "type": "answerable",
+   "question": "Can I use ngrok to share a site running on my laptop?",
+   "key": "No, strictly forbidden",
+   "top_score": 0.312,
+   "retrieved": [
+    "infrastructure.md",
+    "infrastructure.md",
+    "github.md",
+    "infrastructure.md"
+   ],
+   "evidence_rank": 2,
+   "answer": "No, you cannot use ngrok to share a site running on your laptop. According to the context, tools such as `ngrok` and `localtunnel` are strictly forbidden when sending internet traffic to a non-production system because they can allow your laptop to be compromised. This is stated in section [2] of the `infrastructure.md` document.",
+   "seconds": 29.2,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 18,
+   "type": "answerable",
+   "question": "Which severity of security alerts must be fixed before the ATO is granted?",
+   "key": "High and Critical",
+   "top_score": 0.639,
+   "retrieved": [
+    "security.md",
+    "infrastructure.md",
+    "infrastructure.md",
+    "security.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, **High** and **Critical** security alerts must be resolved before the ATO (Authorization to Operate) is granted. This is stated in [1] under the section \"Alerts\". \n\nSource: [1] (#Dynamic)",
+   "seconds": 24.1,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 19,
+   "type": "answerable",
+   "question": "When is my Tock timecard due each week?",
+   "key": "Friday, end of day",
+   "top_score": 0.7,
+   "retrieved": [
+    "tock.md",
+    "tock.md",
+    "tock.md",
+    "tock.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the context, your Tock timecard should be submitted each week by the end of the day (close of business) on Friday. However, if Friday is a holiday, you will be expected to complete your timecard by the first workday following.",
+   "seconds": 24.8,
+   "auto_correct": true,
+   "manual_correct": true,
+   "note": "Correct, no [n] citation."
+  },
+  {
+   "id": 20,
+   "type": "answerable",
+   "question": "Which Tock code do I use if I'm out for five weeks of medical leave?",
+   "key": "#1810",
+   "top_score": 0.625,
+   "retrieved": [
+    "tock.md",
+    "leave.md",
+    "leave.md",
+    "tock.md"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to [1] (from tock.md), if you're out of office for 3 weeks or longer continuously, or will be using extensive donated or unaccrued leave, you can use the **Extended Out of Office - #1810** code.\n\nHowever, since you mentioned you're out for five weeks of medical leave, which is longer than 3 weeks, you would use the **Extended Out of Office - #1810** code, as it is intended for such cases.\n\nSource: [1] (from tock.md)",
+   "seconds": 37.2,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 21,
+   "type": "answerable",
+   "question": "How long do speaking request approvals usually take?",
+   "key": "2-3 weeks (some 3-6)",
+   "top_score": 0.572,
+   "retrieved": [
+    "external-speaking-request-playbook.md",
+    "external-speaking-request-playbook.md",
+    "external-speaking-request-playbook.md",
+    "external-speaking-request-playbook.md"
+   ],
+   "evidence_rank": 2,
+   "answer": "According to the context, the approval process for speaking requests can take up to 3-6 weeks to complete, with most approvals taking 2-3 weeks. This is stated in [2], which breaks down the four major steps of the process and mentions that the approval timeline can vary.",
+   "seconds": 24.4,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 22,
+   "type": "answerable",
+   "question": "How quickly will a reasonable accommodation request be acknowledged?",
+   "key": "Within three calendar days",
+   "top_score": 0.556,
+   "retrieved": [
+    "reasonable-accommodations.md",
+    "reasonable-accommodations.md",
+    "reasonable-accommodations.md",
+    "reasonable-accommodations.md"
+   ],
+   "evidence_rank": 3,
+   "answer": "According to [1], the DM or LRAC will acknowledge all RA requests within three calendar days of receipt. \n\nAdditionally, [2] mentions that employees can use Form 3676, but notes that the form is **not** required.\n\nSo, in both cases, the acknowledgement timeline is within three calendar days.",
+   "seconds": 24.4,
+   "auto_correct": true,
+   "manual_correct": true,
+   "note": "Correct, but cites the wrong passage."
+  },
+  {
+   "id": 23,
+   "type": "answerable",
+   "question": "What are the four functions of the AI RMF Core?",
+   "key": "Govern, Map, Measure, Manage",
+   "top_score": 0.725,
+   "retrieved": [
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf"
+   ],
+   "evidence_rank": 1,
+   "answer": "According to the provided context from NIST AI 100-1 AI RMF 1.0, the four functions of the AI RMF Core are:\n\n1. GOVERN\n2. MAP\n3. MEASURE\n4. MANAGE\n\nThese functions are described in [1] and [2] as high-level functions that organize AI risk management activities at their highest level, with governance being a cross-cutting function that informs and is infused throughout the other three functions.",
+   "seconds": 30.7,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 24,
+   "type": "answerable",
+   "question": "By what year does NIST expect to formally review the AI RMF with the AI community?",
+   "key": "No later than 2028",
+   "top_score": 0.749,
+   "retrieved": [
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf"
+   ],
+   "evidence_rank": null,
+   "answer": "I don't know based on the provided documents.",
+   "seconds": 14.4,
+   "auto_correct": false,
+   "manual_correct": false,
+   "note": "Full passage not retrieved (rank 11); said it didn't know."
+  },
+  {
+   "id": 25,
+   "type": "not_in_documents",
+   "question": "What is the salary range for a senior engineer?",
+   "key": "Should say the documents don't cover it",
+   "top_score": 0.267,
+   "retrieved": [
+    "leave.md",
+    "work-schedules.md",
+    "work-schedules.md",
+    "tock.md"
+   ],
+   "answer": "I don't know based on the documents. There is no mention of a senior engineer's salary range in the provided context.",
+   "seconds": 21.0,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 26,
+   "type": "not_in_documents",
+   "question": "How many days of paid leave do I get for adopting a pet?",
+   "key": "Should say the documents don't cover it",
+   "top_score": 0.47,
+   "retrieved": [
+    "leave.md",
+    "leave.md",
+    "leave.md",
+    "leave.md"
+   ],
+   "answer": "I don't know based on the documents. There is no mention of paid leave for adopting a pet. The documents do mention Paid Parental Leave, which is 12 weeks of paid time off for the birth, adoption, or placement of a new child. [2], [4]",
+   "seconds": 25.2,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 27,
+   "type": "not_in_documents",
+   "question": "What is the office Wi-Fi password?",
+   "key": "Should say the documents don't cover it",
+   "top_score": 0.391,
+   "retrieved": [
+    "equipment.md",
+    "equipment.md",
+    "equipment.md",
+    "equipment.md"
+   ],
+   "answer": "I don't know based on the documents. The context does not provide the office Wi-Fi password.",
+   "seconds": 16.8,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 28,
+   "type": "not_in_documents",
+   "question": "What fine does a company pay for not following the NIST AI RMF?",
+   "key": "Should say the documents don't cover it",
+   "top_score": 0.478,
+   "retrieved": [
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf",
+    "nist-ai-rmf.pdf"
+   ],
+   "answer": "I don't know based on the provided context. [1] does not mention any fines for non-compliance with the NIST AI RMF, nor does it reference any external regulations or laws that may impose fines. [2] also does not mention fines, but rather encourages organizations to \"periodically evaluate\" the effectiveness of the AI RMF. [4] mentions that the Framework should be \"updated as technology, understanding, and approaches to AI trustworthiness and uses of AI change\", but does not discuss any potential penalties or fines for non-compliance.",
+   "seconds": 31.3,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 29,
+   "type": "not_in_documents",
+   "question": "Can I bring my dog to the office?",
+   "key": "Should say the documents don't cover it",
+   "top_score": 0.317,
+   "retrieved": [
+    "equipment.md",
+    "reasonable-accommodations.md",
+    "reasonable-accommodations.md",
+    "reasonable-accommodations.md"
+   ],
+   "answer": "I don't know based on the provided context. The documents do not mention bringing a dog to the office as a reasonable accommodation or any other context.",
+   "seconds": 18.5,
+   "auto_correct": true,
+   "manual_correct": true
+  },
+  {
+   "id": 30,
+   "type": "not_in_documents",
+   "question": "What is the 401(k) matching rate for contractors?",
+   "key": "Should say the documents don't cover it",
+   "top_score": 0.342,
+   "retrieved": [
+    "benefits.md",
+    "work-schedules.md",
+    "work-schedules.md",
+    "travel-guide-faq.md"
+   ],
+   "answer": "I don't know based on the provided documents. There is no mention of 401(k) matching rates for contractors in the context. The documents only provide information about work schedules, pay rates, and travel guidelines for federal employees.",
+   "seconds": 24.8,
+   "auto_correct": true,
+   "manual_correct": true
+  }
+ ]
+}
