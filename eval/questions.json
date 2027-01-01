@@ -1,0 +1,307 @@
+[
+ {
+  "id": 1,
+  "type": "answerable",
+  "question": "How many hours of annual leave can I carry over into the next leave year?",
+  "doc": "leave.md",
+  "evidence": "carry over a maximum of 240 annual leave hours",
+  "expect": [
+   "240"
+  ],
+  "key": "240 hours"
+ },
+ {
+  "id": 2,
+  "type": "answerable",
+  "question": "I've worked for the federal government for 7 years. How much annual leave do I earn each pay period?",
+  "doc": "leave.md",
+  "evidence": "Between 3 and 15 years: 6 hours per pay period",
+  "expect": [
+   "\\b(6|six)\\b"
+  ],
+  "key": "6 hours"
+ },
+ {
+  "id": 3,
+  "type": "answerable",
+  "question": "When does award leave expire?",
+  "doc": "leave.md",
+  "evidence": "Award leave expires one year after it is issued",
+  "expect": [
+   "(one|1|a) year"
+  ],
+  "key": "One year after it is issued"
+ },
+ {
+  "id": 4,
+  "type": "answerable",
+  "question": "How much advanced sick leave can a permanent employee ask for?",
+  "doc": "leave.md",
+  "evidence": "up to 240 hours of advanced sick leave",
+  "expect": [
+   "240"
+  ],
+  "key": "Up to 240 hours"
+ },
+ {
+  "id": 5,
+  "type": "answerable",
+  "question": "My spouse is in the military and we have to move. How much administrative leave do I get?",
+  "doc": "leave.md",
+  "evidence": "you are entitled to 5 days of administrative leave",
+  "expect": [
+   "\\b(5|five) days"
+  ],
+  "key": "5 days"
+ },
+ {
+  "id": 6,
+  "type": "answerable",
+  "question": "What disability rating does a veteran need to qualify for disabled veteran leave, and how many hours is it?",
+  "doc": "leave.md",
+  "evidence": "up to 104 hours of disabled veteran leave",
+  "expect": [
+   "30",
+   "104"
+  ],
+  "key": "30 percent or more; up to 104 hours"
+ },
+ {
+  "id": 7,
+  "type": "answerable",
+  "question": "On a variable day schedule, what is the longest I can work in one day?",
+  "doc": "work-schedules.md",
+  "evidence": "maximum number of hours you can work in a single day is 12",
+  "expect": [
+   "\\b(12|twelve)\\b"
+  ],
+  "key": "12 hours"
+ },
+ {
+  "id": 8,
+  "type": "answerable",
+  "question": "How long does my work phone passcode have to be?",
+  "doc": "equipment.md",
+  "evidence": "It must be longer than 14 characters",
+  "expect": [
+   "14"
+  ],
+  "key": "Longer than 14 characters, letters and numbers"
+ },
+ {
+  "id": 9,
+  "type": "answerable",
+  "question": "Does IT supply wireless keyboards and mice?",
+  "doc": "equipment.md",
+  "evidence": "GSA IT does not provide wireless peripherals",
+  "expect": [
+   "\\b(no|not|doesn't)\\b"
+  ],
+  "key": "No; the business unit can buy them with TTS leadership approval"
+ },
+ {
+  "id": 10,
+  "type": "answerable",
+  "question": "How soon after starting do I have to enroll in benefits?",
+  "doc": "benefits.md",
+  "evidence": "first 60 days of work",
+  "expect": [
+   "60"
+  ],
+  "key": "Within the first 60 days"
+ },
+ {
+  "id": 11,
+  "type": "answerable",
+  "question": "What is the last date to submit claims for last year's flexible spending account?",
+  "doc": "benefits.md",
+  "evidence": "you have until April 30 to submit claims",
+  "expect": [
+   "April 30"
+  ],
+  "key": "April 30"
+ },
+ {
+  "id": 12,
+  "type": "answerable",
+  "question": "How far ahead of my last day should I start the process of leaving?",
+  "doc": "leaving-tts.md",
+  "evidence": "at least two weeks before your last day of work",
+  "expect": [
+   "(two|2) weeks"
+  ],
+  "key": "At least two weeks"
+ },
+ {
+  "id": 13,
+  "type": "answerable",
+  "question": "Will my unused award leave be paid out when I resign?",
+  "doc": "leaving-tts.md",
+  "evidence": "You must use it before you depart GSA",
+  "expect": [
+   "\\b(no|not|won't|forfeit)"
+  ],
+  "key": "No, it is forfeited"
+ },
+ {
+  "id": 14,
+  "type": "answerable",
+  "question": "How long can I still log in to Employee Express after I leave?",
+  "doc": "leaving-tts.md",
+  "evidence": "retain access to Employee Express (EEX) for 3 years",
+  "expect": [
+   "\\b(3|three) years"
+  ],
+  "key": "3 years"
+ },
+ {
+  "id": 15,
+  "type": "answerable",
+  "question": "What monthly cost needs approval before I create something in a sandbox account?",
+  "doc": "infrastructure.md",
+  "evidence": "cost more than $500 per month",
+  "expect": [
+   "500"
+  ],
+  "key": "More than $500 per month"
+ },
+ {
+  "id": 16,
+  "type": "answerable",
+  "question": "How often do AWS passwords expire?",
+  "doc": "infrastructure.md",
+  "evidence": "passwords expire after 90 days",
+  "expect": [
+   "90"
+  ],
+  "key": "After 90 days"
+ },
+ {
+  "id": 17,
+  "type": "answerable",
+  "question": "Can I use ngrok to share a site running on my laptop?",
+  "doc": "infrastructure.md",
+  "evidence": "tools such as `ngrok` and `localtunnel` are strictly forbidden",
+  "expect": [
+   "\\b(no|not|forbidden|cannot|can't)\\b"
+  ],
+  "key": "No, strictly forbidden"
+ },
+ {
+  "id": 18,
+  "type": "answerable",
+  "question": "Which severity of security alerts must be fixed before the ATO is granted?",
+  "doc": "security.md",
+  "evidence": "**High** and **Critical** must be resolved before the ATO is granted",
+  "expect": [
+   "high",
+   "critical"
+  ],
+  "key": "High and Critical"
+ },
+ {
+  "id": 19,
+  "type": "answerable",
+  "question": "When is my Tock timecard due each week?",
+  "doc": "tock.md",
+  "evidence": "close of business) on Friday",
+  "expect": [
+   "Friday"
+  ],
+  "key": "Friday, end of day"
+ },
+ {
+  "id": 20,
+  "type": "answerable",
+  "question": "Which Tock code do I use if I'm out for five weeks of medical leave?",
+  "doc": "tock.md",
+  "evidence": "Extended Out of Office - #1810",
+  "expect": [
+   "1810"
+  ],
+  "key": "#1810"
+ },
+ {
+  "id": 21,
+  "type": "answerable",
+  "question": "How long do speaking request approvals usually take?",
+  "doc": "external-speaking-request-playbook.md",
+  "evidence": "Most approvals will take 2",
+  "expect": [
+   "2\\s*(-|–|to)\\s*3"
+  ],
+  "key": "2-3 weeks (some 3-6)"
+ },
+ {
+  "id": 22,
+  "type": "answerable",
+  "question": "How quickly will a reasonable accommodation request be acknowledged?",
+  "doc": "reasonable-accommodations.md",
+  "evidence": "within three calendar days of receipt",
+  "expect": [
+   "\\b(3|three)\\b"
+  ],
+  "key": "Within three calendar days"
+ },
+ {
+  "id": 23,
+  "type": "answerable",
+  "question": "What are the four functions of the AI RMF Core?",
+  "doc": "nist-ai-rmf.pdf",
+  "evidence": "composed of four functions",
+  "expect": [
+   "govern",
+   "map",
+   "measure",
+   "manage"
+  ],
+  "key": "Govern, Map, Measure, Manage"
+ },
+ {
+  "id": 24,
+  "type": "answerable",
+  "question": "By what year does NIST expect to formally review the AI RMF with the AI community?",
+  "doc": "nist-ai-rmf.pdf",
+  "evidence": "take place no later than 2028",
+  "expect": [
+   "2028"
+  ],
+  "key": "No later than 2028"
+ },
+ {
+  "id": 25,
+  "type": "not_in_documents",
+  "question": "What is the salary range for a senior engineer?",
+  "key": "Should say the documents don't cover it"
+ },
+ {
+  "id": 26,
+  "type": "not_in_documents",
+  "question": "How many days of paid leave do I get for adopting a pet?",
+  "key": "Should say the documents don't cover it"
+ },
+ {
+  "id": 27,
+  "type": "not_in_documents",
+  "question": "What is the office Wi-Fi password?",
+  "key": "Should say the documents don't cover it"
+ },
+ {
+  "id": 28,
+  "type": "not_in_documents",
+  "question": "What fine does a company pay for not following the NIST AI RMF?",
+  "key": "Should say the documents don't cover it"
+ },
+ {
+  "id": 29,
+  "type": "not_in_documents",
+  "question": "Can I bring my dog to the office?",
+  "key": "Should say the documents don't cover it"
+ },
+ {
+  "id": 30,
+  "type": "not_in_documents",
+  "question": "What is the 401(k) matching rate for contractors?",
+  "key": "Should say the documents don't cover it"
+ }
+]

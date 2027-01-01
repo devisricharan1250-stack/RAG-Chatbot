@@ -30,7 +30,15 @@ def load_text(path: str) -> str:
     if ext == ".docx":
         import docx
         document = docx.Document(path)
-        return "\n".join(p.text for p in document.paragraphs)
+        # Walk paragraphs and tables in document order, so table text is kept.
+        lines = []
+        for block in document.iter_inner_content():
+            if hasattr(block, "rows"):
+                for row in block.rows:
+                    lines.append(" | ".join(cell.text for cell in row.cells))
+            else:
+                lines.append(block.text)
+        return "\n".join(lines)
 
     if ext in (".txt", ".md"):
         with open(path, "r", encoding="utf-8", errors="ignore") as f:
@@ -60,9 +68,11 @@ def chunk_text(text: str, size: int, overlap: int) -> List[str]:
             if space > start:
                 end = space
         chunks.append(text[start:end].strip())
-        start = end - overlap  # step back by the overlap
-        if start <= 0:
-            start = end
+        if end >= len(text):
+            break
+        # Step back by the overlap, but always move forward: a long run with no
+        # spaces (a URL, base64) would otherwise loop forever.
+        start = end - overlap if end - overlap > start else end
     return [c for c in chunks if c]
 
 
@@ -91,6 +101,9 @@ class DocumentStore:
         chunks = chunk_text(text, config.CHUNK_SIZE, config.CHUNK_OVERLAP)
         if not chunks:
             return 0
+
+        # Re-uploading a file replaces it instead of adding duplicate chunks.
+        self.collection.delete(where={"source": filename})
 
         embeddings = self._embed(chunks)
         ids = [str(uuid.uuid4()) for _ in chunks]
